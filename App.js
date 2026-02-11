@@ -4,6 +4,7 @@ import { NavigationContainer, DefaultTheme as NavigationDefaultTheme } from "@re
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useState, useEffect } from "react";
 import Colors from "./colors";
 import auth from '@react-native-firebase/auth';
@@ -270,46 +271,48 @@ function App() {
   if (initializing) return null;
 
   return (
-    <KeyboardProvider>
-      <PaperProvider theme={theme}>
-        <NavigationContainer
-          theme={{
-            ...LightTheme,
-            colors: {
-              ...LightTheme.colors,
-              primary: Colors.primary,
-              background: Colors.background,
-              card: Colors.card,
-              text: Colors.text,
-              border: Colors.border,
-              notification: Colors.primary,
-            },
-          }}
-        >
-          <Stack.Navigator screenOptions={{ headerShown: false }}>
-            {!user ? (
-              <>
-                <Stack.Screen name="Login" component={LoginScreen} />
-                <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
-              </>
-            ) : (
-              <>
-                {user.userType === "investor" ? (
-                  <Stack.Screen name="Main" component={MainTabScreen} />
-                ) : (
-                  <Stack.Screen name="Upload" component={UploadTabScreen} />
-                )}
-                <Stack.Screen name="ProjectDetails" component={ProjectDetails} />
-                <Stack.Screen name="ProjectDetailsEnt" component={ProjectDetailsEnt} />
-                <Stack.Screen name="ProfileEdit" component={ProfileEditScreen} />
-                <Stack.Screen name="MyProjects" component={MyProjects} />
-                <Stack.Screen name="ChatList" component={ChatListScreen} />
-              </>
-            )}
-          </Stack.Navigator>
-        </NavigationContainer>
-      </PaperProvider>
-    </KeyboardProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <KeyboardProvider>
+        <PaperProvider theme={theme}>
+          <NavigationContainer
+            theme={{
+              ...LightTheme,
+              colors: {
+                ...LightTheme.colors,
+                primary: Colors.primary,
+                background: Colors.background,
+                card: Colors.card,
+                text: Colors.text,
+                border: Colors.border,
+                notification: Colors.primary,
+              },
+            }}
+          >
+            <Stack.Navigator screenOptions={{ headerShown: false }}>
+              {!user ? (
+                <>
+                  <Stack.Screen name="Login" component={LoginScreen} />
+                  <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
+                </>
+              ) : (
+                <>
+                  {user.userType === "investor" ? (
+                    <Stack.Screen name="Main" component={MainTabScreen} />
+                  ) : (
+                    <Stack.Screen name="Upload" component={UploadTabScreen} />
+                  )}
+                  <Stack.Screen name="ProjectDetails" component={ProjectDetails} />
+                  <Stack.Screen name="ProjectDetailsEnt" component={ProjectDetailsEnt} />
+                  <Stack.Screen name="ProfileEdit" component={ProfileEditScreen} />
+                  <Stack.Screen name="MyProjects" component={MyProjects} />
+                  <Stack.Screen name="ChatList" component={ChatListScreen} />
+                </>
+              )}
+            </Stack.Navigator>
+          </NavigationContainer>
+        </PaperProvider>
+      </KeyboardProvider>
+    </GestureHandlerRootView>
   );
 }
 
