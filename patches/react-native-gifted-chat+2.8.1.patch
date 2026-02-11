@@ -1,0 +1,105 @@
+diff --git a/node_modules/react-native-gifted-chat/lib/MessageContainer/index.js b/node_modules/react-native-gifted-chat/lib/MessageContainer/index.js
+index 964b436..5d0f7fc 100644
+--- a/node_modules/react-native-gifted-chat/lib/MessageContainer/index.js
++++ b/node_modules/react-native-gifted-chat/lib/MessageContainer/index.js
+@@ -24,7 +24,7 @@ function MessageContainer(props) {
+     const renderTypingIndicator = useCallback(() => {
+         if (renderTypingIndicatorProp)
+             return renderTypingIndicatorProp();
+-        return <TypingIndicator isTyping={isTyping}/>;
++        return <TypingIndicator isTyping={isTyping} />;
+     }, [isTyping, renderTypingIndicatorProp]);
+     const ListFooterComponent = useMemo(() => {
+         if (renderFooterProp)
+@@ -35,7 +35,7 @@ function MessageContainer(props) {
+         if (loadEarlier) {
+             if (renderLoadEarlierProp)
+                 return renderLoadEarlierProp(props);
+-            return <LoadEarlier {...props}/>;
++            return <LoadEarlier {...props} />;
+         }
+         return null;
+     }, [loadEarlier, renderLoadEarlierProp, props]);
+@@ -97,7 +97,7 @@ function MessageContainer(props) {
+                 daysPositions,
+                 listHeight,
+             };
+-            return (<Item {...messageProps}/>);
++            return (<Item {...messageProps} />);
+         }
+         return null;
+     }, [props, inverted, scrolledY, daysPositions, listHeight, user]);
+@@ -106,9 +106,9 @@ function MessageContainer(props) {
+             return inverted
+                 ? (renderChatEmptyProp())
+                 : (<View style={[stylesCommon.fill, styles.emptyChatContainer]}>
+-            {renderChatEmptyProp()}
+-          </View>);
+-        return <View style={stylesCommon.fill}/>;
++                    {renderChatEmptyProp()}
++                </View>);
++        return <View style={stylesCommon.fill} />;
+     }, [inverted, renderChatEmptyProp]);
+     const ListHeaderComponent = useMemo(() => {
+         const content = renderLoadEarlier();
+@@ -125,15 +125,15 @@ function MessageContainer(props) {
+         if (!isScrollToBottomVisible)
+             return null;
+         return (<TouchableOpacity onPress={() => doScrollToBottom()}>
+-        <Animated.View style={[
++            <Animated.View style={[
+                 stylesCommon.centerItems,
+                 styles.scrollToBottomStyle,
+                 scrollToBottomStyle,
+                 scrollToBottomStyleAnim,
+             ]}>
+-          {renderScrollBottomComponent()}
+-        </Animated.View>
+-      </TouchableOpacity>);
++                {renderScrollBottomComponent()}
++            </Animated.View>
++        </TouchableOpacity>);
+     }, [scrollToBottomStyle, renderScrollBottomComponent, doScrollToBottom, scrollToBottomStyleAnim, isScrollToBottomVisible]);
+     const onLayoutList = useCallback((event) => {
+         listHeight.value = event.nativeEvent.layout.height;
+@@ -182,8 +182,8 @@ function MessageContainer(props) {
+             });
+         };
+         return (<View {...props} onLayout={handleOnLayout}>
+-        {props.children}
+-      </View>);
++            {props.children}
++        </View>);
+     }, [daysPositions, inverted]);
+     const scrollHandler = useAnimatedScrollHandler({
+         onScroll: event => {
+@@ -210,14 +210,23 @@ function MessageContainer(props) {
+         });
+     }, [messages, daysPositions, inverted]);
+     return (<View style={[
+-            styles.contentContainerStyle,
+-            alignTop ? styles.containerAlignTop : stylesCommon.fill,
+-        ]}>
+-      <AnimatedFlatList extraData={extraData} ref={forwardRef} keyExtractor={keyExtractor} data={messages} renderItem={renderItem} inverted={inverted} automaticallyAdjustContentInsets={false} style={stylesCommon.fill} {...invertibleScrollViewProps} ListEmptyComponent={renderChatEmpty} ListFooterComponent={inverted ? ListHeaderComponent : ListFooterComponent} ListHeaderComponent={inverted ? ListFooterComponent : ListHeaderComponent} onScroll={scrollHandler} scrollEventThrottle={1} onEndReached={onEndReached} onEndReachedThreshold={0.1} {...listViewProps} onLayout={onLayoutList} CellRendererComponent={renderCell}/>
+-      {isScrollToBottomEnabled
++        styles.contentContainerStyle,
++        alignTop ? styles.containerAlignTop : stylesCommon.fill,
++    ]}>
++        <AnimatedFlatList extraData={extraData} ref={(r) => {
++            if (forwardRef) {
++                if (typeof forwardRef === 'function') {
++                    forwardRef(r);
++                }
++                else {
++                    forwardRef.current = r;
++                }
++            }
++        }} keyExtractor={keyExtractor} data={messages} renderItem={renderItem} inverted={inverted} automaticallyAdjustContentInsets={false} style={stylesCommon.fill} {...invertibleScrollViewProps} ListEmptyComponent={renderChatEmpty} ListFooterComponent={inverted ? ListHeaderComponent : ListFooterComponent} ListHeaderComponent={inverted ? ListFooterComponent : ListHeaderComponent} onScroll={scrollHandler} scrollEventThrottle={1} onEndReached={onEndReached} onEndReachedThreshold={0.1} {...listViewProps} onLayout={onLayoutList} CellRendererComponent={renderCell} />
++        {isScrollToBottomEnabled
+             ? renderScrollToBottomWrapper()
+             : null}
+-      <DayAnimated scrolledY={scrolledY} daysPositions={daysPositions} listHeight={listHeight} messages={messages} isLoadingEarlier={isLoadingEarlier}/>
++        <DayAnimated scrolledY={scrolledY} daysPositions={daysPositions} listHeight={listHeight} messages={messages} isLoadingEarlier={isLoadingEarlier} />
+     </View>);
+ }
+ export default MessageContainer;

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "803645955645",
+    "project_id": "investconnect-764fa",
+    "storage_bucket": "investconnect-764fa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:803645955645:android:2d7b5bc57bc98b4b245454",
+        "android_client_info": {
+          "package_name": "com.company.InvestConnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAVD-MxIjOYIWw222S2AGohZrgEIGCtjM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
